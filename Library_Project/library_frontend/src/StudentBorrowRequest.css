@@ -1,0 +1,238 @@
+
+.student-borrow-container {
+    min-height: 100vh;
+    background-color: #f2f5fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.student-borrow-card {
+    width: 100%;
+    max-width: 650px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.student-borrow-card h2 {
+    color: #18345b;
+    margin-bottom: 25px;
+}
+
+.student-borrow-card h3 {
+    color: #18345b;
+    margin-bottom: 15px;
+}
+
+.student-borrow-book-image {
+    width: 180px;
+    height: 210px;
+    margin: 0 auto 25px;
+    background-color: #f2f5fa;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.student-borrow-book-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.student-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+}
+
+.student-borrow-details {
+    text-align: left;
+    margin: 20px 0;
+}
+
+.student-borrow-details p {
+    margin-bottom: 12px;
+    color: #333;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.student-borrow-info {
+    color: #555;
+    margin: 20px 0;
+    line-height: 1.5;
+}
+
+.student-borrow-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.student-borrow-buttons button {
+    padding: 11px 22px;
+    background-color: #18345b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.student-borrow-buttons button:hover:not(:disabled) {
+    background-color: #294e7e;
+}
+
+.student-borrow-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.student-borrow-buttons .student-back-button {
+    background-color: #777;
+}
+
+.student-borrow-error {
+    color: #c62828;
+    background-color: #ffebee;
+    padding: 12px;
+    border-radius: 6px;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+.borrow-success-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #e3f5e8;
+    color: #218838;
+    font-size: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.borrow-success-text {
+    color: #218838;
+    margin-bottom: 20px;
+}
+
+.borrow-status {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+    padding: 12px;
+    background-color: #fff3cd;
+    border-radius: 6px;
+}
+
+.borrow-status span {
+    color: #856404;
+    font-weight: bold;
+}
+
+/* Confirmation Popup Background */
+.student-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    z-index: 1000;
+}
+
+/* Confirmation Popup */
+.student-confirm-popup {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    background-color: white;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+    animation: studentPopupShow 0.25s ease;
+}
+
+.student-confirm-popup h2 {
+    color: #18345b;
+    margin-bottom: 18px;
+}
+
+.student-confirm-popup p {
+    color: #444;
+    line-height: 1.6;
+    margin: 12px 0;
+    overflow-wrap: anywhere;
+}
+
+.student-confirm-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.student-confirm-buttons button {
+    min-width: 105px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+}
+
+.student-confirm-button {
+    background-color: #18345b;
+}
+
+.student-confirm-button:hover:not(:disabled) {
+    background-color: #294e7e;
+}
+
+.student-cancel-button {
+    background-color: #777;
+}
+
+.student-cancel-button:hover:not(:disabled) {
+    background-color: #555;
+}
+
+.student-confirm-buttons button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@keyframes studentPopupShow {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .student-borrow-card {
+        padding: 22px 16px;
+    }
+
+    .student-confirm-popup {
+        padding: 22px 16px;
+    }
+}

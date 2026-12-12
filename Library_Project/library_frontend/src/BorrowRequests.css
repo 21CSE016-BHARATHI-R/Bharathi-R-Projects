@@ -1,0 +1,185 @@
+
+/* Borrow Requests Container */
+.borrowrequests-container {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f5fa;
+    box-sizing: border-box;
+}
+
+/* Heading */
+.borrowrequests-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 30px;
+}
+
+/* Requests List */
+.borrowrequests-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+/* Request Card */
+.borrowrequest-card {
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.borrowrequest-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.13);
+}
+
+/* Request Layout */
+.borrowrequest-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* Book Image */
+.borrowrequest-image {
+    width: 130px;
+    min-width: 130px;
+    height: 175px;
+    flex-shrink: 0;
+}
+
+.borrowrequest-image img,
+.borrowrequest-no-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.borrowrequest-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9edf5;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Request Details */
+.borrowrequest-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.borrowrequest-details h3 {
+    color: darkblue;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.borrowrequest-details p {
+    color: #333;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* Action Buttons */
+.borrowrequest-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.approve-button,
+.reject-button {
+    width: auto;
+    min-width: 85px;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.approve-button {
+    background-color: green;
+}
+
+.approve-button:hover:not(:disabled) {
+    background-color: #166534;
+}
+
+.reject-button {
+    background-color: #dc2626;
+}
+
+.reject-button:hover:not(:disabled) {
+    background-color: #b91c1c;
+}
+
+.approve-button:disabled,
+.reject-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.approve-button:focus-visible,
+.reject-button:focus-visible {
+    outline: 3px solid #777;
+    outline-offset: 3px;
+}
+
+/* Message */
+.borrowrequests-message {
+    text-align: center;
+    color: darkblue;
+    font-weight: bold;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet Responsive */
+@media (max-width: 850px) {
+    .borrowrequests-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .borrowrequests-container {
+        padding: 20px 15px;
+    }
+
+    .borrowrequests-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .borrowrequest-card {
+        padding: 15px;
+    }
+
+    .borrowrequest-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .borrowrequest-image {
+        width: 140px;
+        min-width: 140px;
+        height: 180px;
+    }
+
+    .borrowrequest-details {
+        width: 100%;
+    }
+}

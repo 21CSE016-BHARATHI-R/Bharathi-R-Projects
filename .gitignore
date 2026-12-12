@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# React
+node_modules/
+build/
+
+# Django
+staticfiles/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# Environment variables
+.env
+
+# React
+node_modules/
+build/
+
+# Django
+staticfiles/
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

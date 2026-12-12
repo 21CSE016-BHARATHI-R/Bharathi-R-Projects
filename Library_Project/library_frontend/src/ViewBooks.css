@@ -1,0 +1,245 @@
+/* View Books Container */
+.viewbooks-container {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f5fa;
+    box-sizing: border-box;
+}
+
+/* Heading */
+.viewbooks-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 30px;
+}
+
+/* Search Container */
+.book-search-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+/* Search Input */
+.book-search-input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    background-color: white;
+    transition: 0.3s;
+}
+
+.book-search-input:focus {
+    border-color: darkblue;
+    box-shadow: 0 0 5px rgba(0, 0, 139, 0.2);
+}
+
+/* Books Grid */
+.books-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* Book Card */
+.book-card {
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+/* Book Layout */
+.book-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* Book Image Container */
+.book-image-container {
+    width: 130px;
+    min-width: 130px;
+    height: 175px;
+}
+
+/* Book Image */
+.book-image,
+.no-book-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* No Image */
+.no-book-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9edf5;
+    color: #666;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Book Details */
+.book-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.book-details h3 {
+    color: darkblue;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.book-details p {
+    color: #333;
+    margin: 8px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Borrow Button */
+.borrow-button {
+    width: auto;
+    padding: 9px 18px;
+    margin-top: 10px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.borrow-button:hover:not(:disabled) {
+    background-color: navy;
+}
+
+/* Disabled Borrow Button */
+.borrow-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Borrow Confirmation Section */
+.borrow-confirmation {
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.borrow-confirmation h2 {
+    color: darkblue;
+    margin-bottom: 20px;
+}
+
+.borrow-confirmation h3 {
+    color: #18345b;
+    margin-bottom: 15px;
+}
+
+.borrow-confirmation p {
+    color: #333;
+    margin: 12px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* Cancel Borrow Button */
+.cancel-borrow-button {
+    width: auto;
+    padding: 9px 18px;
+    margin: 10px 0 0 10px;
+    background-color: #777;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cancel-borrow-button:hover:not(:disabled) {
+    background-color: #555;
+}
+
+.cancel-borrow-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Borrow Message */
+.borrow-message {
+    max-width: 600px;
+    margin: 15px auto;
+    color: darkblue;
+    font-weight: bold;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* General Message */
+.books-message {
+    text-align: center;
+    color: #555;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+    margin: 20px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .viewbooks-container {
+        padding: 20px 15px;
+    }
+
+    .books-list {
+        grid-template-columns: 1fr;
+    }
+
+    .book-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .book-image-container {
+        width: 130px;
+        min-width: 130px;
+        height: 175px;
+    }
+
+    .book-details {
+        width: 100%;
+    }
+
+    .borrow-confirmation {
+        padding: 20px 15px;
+    }
+
+    .book-search-input {
+        font-size: 14px;
+    }
+}
+
+@media (min-width: 601px) and (max-width: 850px) {
+    .books-list {
+        grid-template-columns: 1fr;
+    }
+}

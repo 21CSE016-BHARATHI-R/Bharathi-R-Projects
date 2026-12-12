@@ -1,0 +1,156 @@
+
+/* All Borrow Records Container */
+.allrecords-container {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f5fa;
+    box-sizing: border-box;
+}
+
+/* Heading */
+.allrecords-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 30px;
+}
+
+/* Records List */
+.allrecords-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+/* Record Card */
+.allrecords-card {
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.allrecords-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.13);
+}
+
+/* Record Layout */
+.allrecords-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* Book Image */
+.allrecords-image {
+    width: 130px;
+    min-width: 130px;
+    height: 175px;
+    flex-shrink: 0;
+}
+
+.allrecords-image img,
+.allrecords-no-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.allrecords-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9edf5;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Record Details */
+.allrecords-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.allrecords-details h3 {
+    color: darkblue;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.allrecords-details p {
+    color: #333;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* Record Status */
+.record-status {
+    font-weight: bold;
+}
+
+.record-status.pending {
+    color: #d97706;
+}
+
+.record-status.approved {
+    color: #16a34a;
+}
+
+.record-status.rejected {
+    color: #dc2626;
+}
+
+.record-status.returned {
+    color: #2563eb;
+}
+
+/* Message */
+.allrecords-message {
+    text-align: center;
+    color: #555;
+    font-weight: bold;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet Responsive */
+@media (max-width: 850px) {
+    .allrecords-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .allrecords-container {
+        padding: 20px 15px;
+    }
+
+    .allrecords-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .allrecords-card {
+        padding: 15px;
+    }
+
+    .allrecords-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .allrecords-image {
+        width: 140px;
+        min-width: 140px;
+        height: 180px;
+    }
+
+    .allrecords-details {
+        width: 100%;
+    }
+}

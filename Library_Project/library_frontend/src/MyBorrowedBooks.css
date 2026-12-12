@@ -1,0 +1,184 @@
+/* My Borrowed Books Container */
+.myborrowed-container {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f5fa;
+    box-sizing: border-box;
+}
+
+/* Heading */
+.myborrowed-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 30px;
+}
+
+/* Borrowed Books List */
+.myborrowed-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+}
+
+/* Book Card */
+.myborrowed-card {
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.myborrowed-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.13);
+}
+
+/* Book Layout */
+.myborrowed-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+/* Book Image */
+.myborrowed-image-container {
+    width: 130px;
+    min-width: 130px;
+    height: 175px;
+    flex-shrink: 0;
+}
+
+.myborrowed-image-container img,
+.myborrowed-no-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.myborrowed-no-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9edf5;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Book Details */
+.myborrowed-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.myborrowed-details h3 {
+    color: darkblue;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.myborrowed-details p {
+    color: #333;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* Borrow Status */
+.borrow-status {
+    font-weight: bold;
+}
+
+.borrow-status.pending {
+    color: #d97706;
+}
+
+.borrow-status.approved {
+    color: #16a34a;
+}
+
+.borrow-status.rejected {
+    color: #dc2626;
+}
+
+.borrow-status.returned {
+    color: #2563eb;
+}
+
+/* Message */
+.borrow-message {
+    text-align: center;
+    color: #555;
+    font-weight: bold;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Return Button */
+.return-button {
+    width: auto;
+    padding: 8px 16px;
+    margin-top: 10px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.return-button:hover:not(:disabled) {
+    background-color: navy;
+}
+
+.return-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.return-button:focus-visible {
+    outline: 3px solid #777;
+    outline-offset: 3px;
+}
+
+/* Tablet Responsive */
+@media (max-width: 850px) {
+    .myborrowed-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .myborrowed-container {
+        padding: 20px 15px;
+    }
+
+    .myborrowed-list {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .myborrowed-card {
+        padding: 15px;
+    }
+
+    .myborrowed-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .myborrowed-image-container {
+        width: 140px;
+        min-width: 140px;
+        height: 180px;
+    }
+
+    .myborrowed-details {
+        width: 100%;
+    }
+}

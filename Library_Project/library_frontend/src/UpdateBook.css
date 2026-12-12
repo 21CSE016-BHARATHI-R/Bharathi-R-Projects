@@ -1,0 +1,263 @@
+
+.updatebook-container {
+    min-height: 100vh;
+    padding: 30px;
+    background-color: #f2f5fa;
+    box-sizing: border-box;
+}
+
+.updatebook-container h2 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 25px;
+}
+
+.updatebook-search {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    margin: 0 auto 30px;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+}
+
+.updatebook-search:focus {
+    border-color: darkblue;
+}
+
+.updatebook-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+    gap: 20px;
+}
+
+.updatebook-card {
+    min-width: 0;
+    background-color: white;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+}
+
+.updatebook-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+.updatebook-image-container {
+    width: 130px;
+    min-width: 130px;
+    height: 175px;
+}
+
+.updatebook-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.updatebook-no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #e9edf5;
+    color: #666;
+    border-radius: 8px;
+}
+
+.updatebook-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.updatebook-details h3 {
+    color: darkblue;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.updatebook-details p {
+    color: #333;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.updatebook-details button {
+    width: auto;
+    padding: 7px 16px;
+    margin-top: 10px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.updatebook-details button:hover {
+    background-color: navy;
+}
+
+.updatebook-form {
+    width: 100%;
+    max-width: 550px;
+    box-sizing: border-box;
+    margin: 0 auto 35px;
+    padding: 25px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.updatebook-form h3 {
+    text-align: center;
+    color: darkblue;
+    margin-bottom: 20px;
+}
+
+.updatebook-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 13px;
+}
+
+.updatebook-field label {
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+.updatebook-field input,
+.updatebook-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+.updatebook-field input:focus,
+.updatebook-field textarea:focus {
+    outline: none;
+    border-color: darkblue;
+}
+
+.updatebook-field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.updatebook-preview {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.updatebook-preview p {
+    color: darkblue;
+    font-weight: bold;
+}
+
+.updatebook-preview img {
+    width: 150px;
+    height: 180px;
+    object-fit: contain;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5px;
+}
+
+.updatebook-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.updatebook-buttons button {
+    flex: 1;
+    padding: 11px;
+    margin-top: 15px;
+    background-color: darkblue;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.updatebook-buttons button:hover:not(:disabled) {
+    background-color: navy;
+}
+
+.updatebook-buttons .cancel-btn {
+    background-color: #6c757d;
+}
+
+.updatebook-buttons .cancel-btn:hover:not(:disabled) {
+    background-color: #565e64;
+}
+
+.updatebook-buttons button:disabled,
+.updatebook-details button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.updatebook-message {
+    text-align: center;
+    color: #555;
+    font-weight: bold;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+    .updatebook-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .updatebook-container {
+        padding: 20px 15px;
+    }
+
+    .updatebook-list {
+        grid-template-columns: 1fr;
+    }
+
+    .updatebook-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .updatebook-image-container {
+        width: 150px;
+        min-width: 150px;
+        height: 180px;
+    }
+
+    .updatebook-details {
+        width: 100%;
+    }
+
+    .updatebook-form {
+        padding: 20px;
+    }
+
+    .updatebook-buttons {
+        flex-direction: column;
+    }
+}
