@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import './App.css';
 
@@ -14,6 +15,8 @@ import StudentBorrowRequest from './StudentBorrowRequest';
 import AllBorrowRecords from './AllBorrowRecords';
 import Logout from './Logout';
 import ProtectedRoute from './ProtectedRoute';
+import ViewStudents from './ViewStudents';
+import MyProfile from './MyProfile';
 
 // Home Component
 function Home() {
@@ -33,11 +36,9 @@ function Home() {
                 </div>
             </nav>
 
-            {/* Hero Section */}
             <section className='hero' id='home'>
                 <div className='hero-content'>
                     <h1>Welcome To Students Library 📚</h1>
-
                     <h4>
                         Explore Thousands Of Books, Discover New Knowledge
                         And Manage Your Library Activities Easily.
@@ -49,7 +50,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* About Section */}
             <section className='features' id='about'>
                 <h2>Our Services</h2>
 
@@ -77,7 +77,6 @@ function Home() {
                 </div>
             </section>
 
-            {/* Footer */}
             <footer>
                 <p>
                     © 2026 Students Library. All Rights Reserved.
@@ -102,7 +101,6 @@ function StudentDashboard() {
 
             <div className='dashboard-content'>
                 <h1>Welcome To Student Dashboard 🎓</h1>
-
                 <p>Manage your library activities easily.</p>
 
                 <div className='dashboard-cards'>
@@ -113,7 +111,6 @@ function StudentDashboard() {
                         <p>
                             Explore all available books in the library.
                         </p>
-
                         <Link to='/view-books' className='dashboard-button'>
                             View Books
                         </Link>
@@ -125,7 +122,6 @@ function StudentDashboard() {
                         <p>
                             Find books using title, author or category.
                         </p>
-
                         <Link to='/search-books' className='dashboard-button'>
                             Search Books
                         </Link>
@@ -137,7 +133,6 @@ function StudentDashboard() {
                         <p>
                             Browse available books and send borrow requests.
                         </p>
-
                         <Link to='/view-books' className='dashboard-button'>
                             Borrow Books
                         </Link>
@@ -149,7 +144,6 @@ function StudentDashboard() {
                         <p>
                             View your borrow requests and book history.
                         </p>
-
                         <Link
                             to='/my-borrowed-books'
                             className='dashboard-button'
@@ -162,12 +156,11 @@ function StudentDashboard() {
                         <h2>👤</h2>
                         <h3>My Profile</h3>
                         <p>
-                            View and manage your personal details.
+                            View your personal details and account information.
                         </p>
-
-                        <button disabled>
-                            Coming Soon
-                        </button>
+                        <Link to='/my-profile' className='dashboard-button'>
+                            My Profile
+                        </Link>
                     </div>
 
                 </div>
@@ -191,7 +184,6 @@ function LibrarianDashboard() {
 
             <div className='dashboard-content'>
                 <h1>Welcome To Librarian Dashboard 📚</h1>
-
                 <p>
                     Manage books and student library activities.
                 </p>
@@ -204,7 +196,6 @@ function LibrarianDashboard() {
                         <p>
                             Add new books to the library collection.
                         </p>
-
                         <Link to='/add-book' className='dashboard-button'>
                             Add Books
                         </Link>
@@ -216,7 +207,6 @@ function LibrarianDashboard() {
                         <p>
                             View all books available in the library.
                         </p>
-
                         <Link to='/view-books' className='dashboard-button'>
                             View Books
                         </Link>
@@ -228,7 +218,6 @@ function LibrarianDashboard() {
                         <p>
                             Update existing book information.
                         </p>
-
                         <Link to='/update-book' className='dashboard-button'>
                             Update Books
                         </Link>
@@ -240,7 +229,6 @@ function LibrarianDashboard() {
                         <p>
                             View and manage student borrow requests.
                         </p>
-
                         <Link to='/borrow-requests' className='dashboard-button'>
                             View Requests
                         </Link>
@@ -252,7 +240,6 @@ function LibrarianDashboard() {
                         <p>
                             View all student borrowing and returning records.
                         </p>
-
                         <Link
                             to='/all-borrow-records'
                             className='dashboard-button'
@@ -267,7 +254,6 @@ function LibrarianDashboard() {
                         <p>
                             Remove unwanted books from the library collection.
                         </p>
-
                         <Link to='/delete-book' className='dashboard-button'>
                             Delete Books
                         </Link>
@@ -279,7 +265,6 @@ function LibrarianDashboard() {
                         <p>
                             Manage book issue and return activities.
                         </p>
-
                         <Link to='/borrow-requests' className='dashboard-button'>
                             Manage Transactions
                         </Link>
@@ -291,10 +276,20 @@ function LibrarianDashboard() {
                         <p>
                             View registered student details.
                         </p>
+                        <Link to='/view-students' className='dashboard-button'>
+                            View Students
+                        </Link>
+                    </div>
 
-                        <button disabled>
-                            Coming Soon
-                        </button>
+                    <div className='dashboard-card'>
+                        <h2>👤</h2>
+                        <h3>My Profile</h3>
+                        <p>
+                            View your personal details and account information.
+                        </p>
+                        <Link to='/my-profile' className='dashboard-button'>
+                            My Profile
+                        </Link>
                     </div>
 
                 </div>
@@ -309,11 +304,9 @@ function NotFound() {
         <div className='dashboard-container'>
             <div className='dashboard-content'>
                 <h1>404 - Page Not Found</h1>
-
                 <p>
                     The page you are looking for does not exist.
                 </p>
-
                 <Link to='/' className='dashboard-button'>
                     Go Home
                 </Link>
@@ -375,7 +368,7 @@ function App() {
                     }
                 />
 
-                {/* Student Borrow Request - NEW */}
+                {/* Student Borrow Request */}
                 <Route
                     path='/borrow-request'
                     element={
@@ -441,6 +434,26 @@ function App() {
                     element={
                         <ProtectedRoute allowedRoles={['librarian']}>
                             <AllBorrowRecords />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* View Students */}
+                <Route
+                    path='/view-students'
+                    element={
+                        <ProtectedRoute allowedRoles={['librarian']}>
+                            <ViewStudents />
+                        </ProtectedRoute>
+                    }
+                />
+
+                {/* My Profile - Student and Librarian */}
+                <Route
+                    path='/my-profile'
+                    element={
+                        <ProtectedRoute allowedRoles={['student', 'librarian']}>
+                            <MyProfile />
                         </ProtectedRoute>
                     }
                 />

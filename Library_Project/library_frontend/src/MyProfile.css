@@ -1,0 +1,150 @@
+.profile-page {
+    min-height: 100vh;
+    padding: 40px 20px;
+    background: #f1f3f6;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-header h1 {
+    color: #18345b;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.profile-back-button {
+    display: inline-block;
+    background: #18345b;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.profile-back-button:hover {
+    background: #294f7e;
+    color: white;
+}
+
+.profile-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 35px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+}
+
+.profile-avatar {
+    width: 85px;
+    height: 85px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8eef7;
+    border-radius: 50%;
+    font-size: 42px;
+}
+
+.profile-card h2 {
+    text-align: center;
+    color: #18345b;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.profile-role {
+    width: fit-content;
+    margin: 0 auto 30px;
+    padding: 7px 20px;
+    background: #e8eef7;
+    color: #18345b;
+    border-radius: 20px;
+    text-transform: capitalize;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.profile-details {
+    border-top: 1px solid #e5e7eb;
+}
+
+.profile-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 10px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.profile-row:nth-child(even) {
+    background: #f7f9fc;
+}
+
+.profile-row span {
+    color: #666;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.profile-row strong {
+    color: #18345b;
+    font-size: 15px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.profile-message {
+    text-align: center;
+    color: #18345b;
+    font-size: 17px;
+    margin-top: 40px;
+}
+
+.profile-error {
+    text-align: center;
+    color: #dc2626;
+    margin: 30px;
+}
+
+.profile-error button {
+    margin-top: 15px;
+    padding: 10px 22px;
+    background: #18345b;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .profile-page {
+        padding: 25px 12px;
+    }
+
+    .profile-card {
+        padding: 22px 15px;
+    }
+
+    .profile-header h1 {
+        font-size: 26px;
+    }
+
+    .profile-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .profile-row strong {
+        text-align: left;
+    }
+}

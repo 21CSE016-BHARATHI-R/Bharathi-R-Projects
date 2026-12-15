@@ -4,8 +4,8 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.exceptions import TokenError
-
-from .serializers import UserRegistrationSerializer
+from .serializers import UserRegistrationSerializer,StudentListSerializers
+from .permissions import IsLibrarian,IsStudentOrLibrarian
 from .models import CustomUser
 
 
@@ -163,3 +163,36 @@ class CustomTokenRefreshView(APIView):
             return Response({
                 'message': 'Invalid or Expired Refresh Token! Please Login Again.'
             }, status=status.HTTP_401_UNAUTHORIZED)
+
+#View All Students(Librarian Only)
+class ViewStudentView(APIView):
+    permission_classes=[IsLibrarian]
+    def get(self,request):
+        students=CustomUser.objects.filter(role='student').order_by('created_at')
+        serializer=StudentListSerializers(students,many=True)
+        return Response({
+            'message':'Students Retrived Successfully!',
+            'total_Students':students.count(),
+            'students':serializer.data
+        },status=status.HTTP_200_OK)
+
+#My Profile Students Or Librarian
+class MyProfileView(APIView):
+    permission_classes=[IsStudentOrLibrarian]
+    def get(self,request):
+        user=request.user
+        return Response({
+            'message':'Profile Retrived Successfully',
+            'profile':{
+                'id':user.id,
+                'username':user.username,
+                'first_name':user.first_name,
+                'last_name':user.last_name,
+                'email':user.email,
+                'phone':user.phone,
+                'address':user.address,
+                'role':user.role,
+                'is_active':user.is_active,
+                'created_at':user.created_at,
+            }
+        },status=status.HTTP_200_OK)
